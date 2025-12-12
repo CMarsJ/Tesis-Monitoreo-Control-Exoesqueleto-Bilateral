@@ -5,8 +5,8 @@
 #include "time.h"
 
 // === Config WiFi ============================================================
-const char* ssid = "ERA";
-const char* password = "Fabioleon2003";
+const char* ssid = "FAMILIA_JEREZ";
+const char* password = "Sarasofia2009";
 
 // === Config MQTT (HiveMQ WebSocket TLS) =====================================
 // Para WebSockets seguros en ESP32 se usa wss -> puerto 8884
