@@ -1,7 +1,6 @@
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <PubSubClient.h>
-
 #include "Wire.h"
 #include "I2Cdev.h"
 #include "MPU6050_6Axis_MotionApps20.h"
@@ -9,8 +8,8 @@
 // -----------------------------------------------------------------------------
 // WIFI
 // -----------------------------------------------------------------------------
-const char* ssid     = "FAMILIA_JEREZ";
-const char* password = "Sarasofia2009";
+const char* ssid     = "naticadeleche";
+const char* password = "ringo316";
 
 // -----------------------------------------------------------------------------
 // MQTT (HiveMQ)
@@ -125,6 +124,7 @@ void conectarMQTT() {
   }
 }
 
+
 // -----------------------------------------------------------------------------
 // SETUP
 // -----------------------------------------------------------------------------
@@ -213,12 +213,11 @@ void loop() {
 
     int ang1 = constrain((int)abs(relPitch), 0, 90);
     int ang2 = ang1;
-
     // --- JSON ---
     char json[256];
     snprintf(json, sizeof(json),
       "{"
-      "\"leftHand\":{\"active\":true,\"mcp_finger\":45,\"mcp_thumb\":30,\"effort\":0.8},"
+      "\"leftHand\":{\"active\":true,\"mcp_finger\":40,\"mcp_thumb\":40,\"effort\":0.8},"
       "\"rightHand\":{\"active\":true,\"mcp_finger\":%d,\"mcp_thumb\":%d,\"effort\":0.6},"
       "\"timestamp\":\"%lu\""
       "}",
