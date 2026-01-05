@@ -7,20 +7,12 @@
 //#include "BluetoothSerial.h"
 
 // -----------------------------------------------------------------------------
-// WIFI
-// -----------------------------------------------------------------------------
+// Credenciales WIFI
 const char* ssid     = "naticadeleche";
 const char* password = "ringo316";
 
-
 // -----------------------------------------------------------------------------
-// Bluetooth
-// -----------------------------------------------------------------------------
-//BluetoothSerial SerialBT;
-
-// -----------------------------------------------------------------------------
-// MQTT (HiveMQ)
-// -----------------------------------------------------------------------------
+// Credenciales MQTT (HiveMQ)
 const char* mqtt_server = "7e8350d563654f49b9e95c47ac4bbb21.s1.eu.hivemq.cloud";
 const int   mqtt_port   = 8883;
 const char* mqtt_user   = "ESP32";
@@ -31,7 +23,6 @@ const char* TOPIC_DATA    = "esp32/data";
 
 // -----------------------------------------------------------------------------
 // CERTIFICADO TLS
-// -----------------------------------------------------------------------------
 const char* root_ca = R"EOF(
 -----BEGIN CERTIFICATE-----
 MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw
@@ -67,21 +58,22 @@ emyPxgcYxn/eR44/KJ4EBs+lVDR3veyJm+kXQ99b21/+jh5Xos1AnX5iItreGCc=
 )EOF";
 
 // -----------------------------------------------------------------------------
-// OBJETOS MQTT
+// Bluetooth
+//BluetoothSerial SerialBT;
+
 // -----------------------------------------------------------------------------
+// OBJETOS MQTT
 WiFiClientSecure wifiClient;
 PubSubClient client(wifiClient);
-
 bool enviarDatos = false;
 
 // -----------------------------------------------------------------------------
-// IMUs
-// -----------------------------------------------------------------------------
+// Declaración IMUs
 MPU6050 mpuHand(0x68);
 MPU6050 mpuFinger(0x69);
 
-bool dmpReadyHand = false, dmpReadyFinger = false;
-uint8_t devStatusHand, devStatusFinger;
+bool dmpReadyHand = false, dmpReadyFinger = false; // Boleanos que representa el funcionamiento de las 2 IMU's.
+uint8_t devStatusHand, devStatusFinger; // Status de las IMU's
 uint16_t packetSizeHand, packetSizeFinger;
 uint8_t fifoBufferHand[64], fifoBufferFinger[64];
 
@@ -91,20 +83,16 @@ float yprHand[3], yprFinger[3];
 
 // -----------------------------------------------------------------------------
 // MQTT CALLBACK
-// -----------------------------------------------------------------------------
 void mqttCallback(char* topic, byte* payload, unsigned int length) {
   String msg = "";
   for (int i = 0; i < length; i++) msg += (char)payload[i];
-
   if (msg == "start") enviarDatos = true;
   if (msg == "stop")  enviarDatos = false;
-
   Serial.println("Control recibido: " + msg);
 }
 
 // -----------------------------------------------------------------------------
 // WIFI
-// -----------------------------------------------------------------------------
 void conectarWiFi() {
   WiFi.begin(ssid, password);
   Serial.print("Conectando WiFi");
@@ -117,7 +105,6 @@ void conectarWiFi() {
 
 // -----------------------------------------------------------------------------
 // MQTT
-// -----------------------------------------------------------------------------
 void conectarMQTT() {
   while (!client.connected()) {
     Serial.print("Conectando MQTT...");
@@ -133,7 +120,6 @@ void conectarMQTT() {
 
 // -----------------------------------------------------------------------------
 // SETUP
-// -----------------------------------------------------------------------------
 void setup() {
   Serial.begin(115200);
   delay(1000);
@@ -185,7 +171,6 @@ void setup() {
 
 // -----------------------------------------------------------------------------
 // LOOP
-// -----------------------------------------------------------------------------
 void loop() {
   if (!client.connected()) conectarMQTT();
   client.loop();
