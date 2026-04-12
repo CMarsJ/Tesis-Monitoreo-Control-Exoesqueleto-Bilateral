@@ -1,0 +1,16 @@
+-- Para extrar los datos que se requerían.
+SELECT 
+    (elemento->>'timestamp') AS timestamp,
+    (elemento->>'receivedAt') AS received_at,
+    (elemento->>'receivedAtMs') AS ms,
+    (elemento->>'receivedAtPerfMs') AS perf_ms,
+    (elemento->>'deviceRawTimestamp') AS raw_ts
+FROM (
+    -- Primero aislamos únicamente la última sesión
+    SELECT extra_date 
+    FROM sessions 
+    ORDER BY start_time DESC 
+    LIMIT 1
+) AS ultima_sesion,
+-- Luego expandimos el array de esa sesión en filas individuales
+LATERAL jsonb_array_elements(extra_date::jsonb) AS elemento;
